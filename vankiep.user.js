@@ -2362,4 +2362,24 @@
             }
         } catch (e) {}
     }, 500);
-})();
+/* Kiểm tra bản mới */
+(function () {
+    var URL = 'https://raw.githubusercontent.com/Librae18/Van_kiep_tu_tien/main/vankiep.user.js';
+    function cmp(a, b) {
+        a = a.split('.'); b = b.split('.');
+        for (var i = 0; i < 3; i++) {
+            var d = (parseInt(a[i], 10) || 0) - (parseInt(b[i], 10) || 0);
+            if (d) return d;
+        }
+        return 0;
+    }
+    fetch(URL + '?t=' + Date.now())
+        .then(function (r) { return r.text(); })
+        .then(function (t) {
+            var m = t.match(/@version\s+([\d.]+)/);
+            if (m && cmp(m[1], TOOL_VER) > 0) {
+                UI.notify('🔔 Có bản mới ' + m[1] + '! Vào Tampermonkey kiểm tra cập nhật.');
+            }
+        })
+        .catch(function () {});
+})();})();
