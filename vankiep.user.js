@@ -687,7 +687,39 @@
         return num;
     }
 
-    function renderHuyetGrid() {
+    function        function syncTheChat() {
+        try {
+            var col = gWin.game.env.content.theChat;
+            if (!col) return;
+            var arr = (typeof col.values === 'function' && !Array.isArray(col)) ? Array.from(col.values()) : Object.values(col);
+            arr.forEach(function (x) {
+                if (!x || typeof x.id !== 'string') return;
+                if (x.id.indexOf('the_chat.huyet_') === 0) return; /* huyết mạch linh vật, không phải thể chất nhân vật */
+                var old = THE_CHAT_DB[x.id] || {};
+                var khuon = (typeof x.khuon === 'string' && x.khuon) ? x.khuon : (old.khuon || '');
+                if (!khuon) return;
+                THE_CHAT_DB[x.id] = {
+                    id: x.id,
+                    ten: x.ten || old.ten || x.id,
+                    mo_ta: x.mo_ta || old.mo_ta || '',
+                    buff: old.buff || '',
+                    icon: old.icon || (x.id === 'the_chat.van_doc' ? '☠️' : x.id === 'the_chat.cuu_u' ? '🌑' : '🧬'),
+                    khuon: khuon,
+                    dac_tinh: x.dac_tinh || old.dac_tinh || {}
+                };
+            });
+        } catch (e) {}
+    }
+    function rebuildTheChatSelect() {
+        var sel = document.getElementById('select-thechat');
+        if (!sel) return;
+        var cur = sel.value;
+        sel.innerHTML = Object.keys(THE_CHAT_DB).map(function (id) {
+            var t = THE_CHAT_DB[id];
+            return '<option value="' + escH(id) + '">' + escH((t.icon || '🧬') + ' ' + t.ten) + '</option>';
+        }).join('');
+        if (cur && THE_CHAT_DB[cur]) sel.value = cur;
+    } renderHuyetGrid() {
         var container = document.getElementById('huyet-grid-container');
         if (!container) return;
         container.innerHTML = '';
@@ -785,6 +817,8 @@
         inited = true;
         var container = UI.modBody;
         container.innerHTML = MOD_HTML;
+                syncTheChat();
+        rebuildTheChatSelect();
 
         var hdrList = container.querySelectorAll('.vm-acc-h');
         for (var hi = 0; hi < hdrList.length; hi++) {
