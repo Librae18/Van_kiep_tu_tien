@@ -613,7 +613,18 @@
                 quality: envIt.pham_cap || 1,
                 cat: LOAI_MAP[envIt.loai] || 'Khác'
             };
-        }
+            function allRecipesLive() {
+        var out = [];
+        try {
+            var m = envItemMap();
+            Object.keys(m).forEach(function (id) {
+                if (m[id].loai === 'don_phuong' && id.indexOf('item.dp_') === 0) {
+                    out.push('dp.' + id.slice(8));
+                }
+            });
+        } catch (e) {}
+        return uniqueStrings(ALL_RECIPES, out);
+    }}
 
         try {
             var state = gWin.game.store.getState();
@@ -1176,7 +1187,7 @@
                 };
                 if (nhanVat.nghe && nhanVat.nghe.tran_phap) ngheMax.tran_phap = { bac: 4, kinhNghiem: 9999 };
                 nhanVat.nghe = mergeObj(nhanVat.nghe || {}, ngheMax);
-                nhanVat.donPhuong = uniqueStrings(nhanVat.donPhuong || [], ALL_RECIPES);
+                                nhanVat.donPhuong = uniqueStrings(nhanVat.donPhuong || [], allRecipesLive());
                 store.setState({ run: mergeObj(run, { nhanVat: nhanVat }) });
                 notify('📜 Đã lên Tông Sư 3 Nghề & thuộc toàn bộ 315 Đan Phương / Đồ Phổ!');
             }
