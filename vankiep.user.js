@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Vạn Kiếp Tu Tiên Tool 4.0
 // @namespace    http://tampermonkey.net/
-// @version      5..0
+// @version      5.4.0
 // @description  Vạn Kiếp Tu Tiên Tool · Xuất Bản Bởi Claude · Tu Chỉnh Dữ Liệu & Ngự Linh
 // @author       Claude
 // @match        https://van-kiep-tu-tien.vuhaiquan2k1.workers.dev/*
