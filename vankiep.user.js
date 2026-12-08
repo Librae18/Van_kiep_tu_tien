@@ -69,7 +69,7 @@
         win.innerHTML =
             '<div class="vkx-hd" id="vkx-hd">' +
             '<div class="vkx-logo">☯</div>' +
-            '<div class="vkx-ttl"><b>Vạn Kiếp Tu Tiên Tool</b><span>Xuất Bản Bởi Claude · Phiên Bản 5.0</span></div>' +
+            '<div class="vkx-ttl"><b>Vạn Kiếp Tu Tiên Tool</b><span>Xuất Bản Bởi Claude · Phiên Bản ' + TOOL_VER + '</span></div>' +
             '<button class="vkx-ib" id="vkx-theme" title="Đổi giao diện">🎨</button>' +
             '<button class="vkx-ib x" id="vkx-close" title="Thu gọn">✕</button>' +
             '</div>' +
@@ -582,7 +582,7 @@
     <button id="btn-max-luanhoi" class="vm-b pu full">🌌 Max 999,999 điểm + mở 20 Lão Đò &amp; 34 Thành Tựu</button>
   </div>
 </div>
-<div class="vm-hint" style="text-align:center">Vạn Kiếp Tu Tiên Tool · Xuất Bản Bởi Claude · Phiên Bản 5.0</div>
+<div class="vm-hint" style="text-align:center">Vạn Kiếp Tu Tiên Tool · Xuất Bản Bởi Claude · Phiên Bản ${TOOL_VER}</div>
 `;
 
 
